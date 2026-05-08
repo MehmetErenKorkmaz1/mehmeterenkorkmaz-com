@@ -1,0 +1,33 @@
+---
+title: "Building AI Systems with NLP and Computer Vision"
+description: "A practical look at turning NLP, TTS, voice processing, computer vision, and machine learning models into usable product systems."
+date: "2026-05-01"
+tags: ["AI Engineering", "NLP", "Computer Vision", "Product Engineering"]
+---
+
+AI engineering becomes valuable when models are connected to a real product workflow. A model can classify, detect, summarize, or generate, but the product has to handle users, latency, errors, permissions, data quality, and business logic.
+
+## Start with the product loop
+
+The first question is not which model to use. The better question is what decision the product needs to make. In NLP systems that may mean routing an intent, extracting structured fields, or generating a response. In computer vision products it may mean detecting an object, scoring an image, or recommending a next action.
+
+## Design the AI boundary
+
+AI services should have clear contracts. A frontend or backend should not depend on vague model behavior. The service can expose predictable inputs, normalized outputs, confidence values, and fallback paths.
+
+```ts
+type AnalysisResult = {
+  label: string;
+  confidence: number;
+  explanation: string;
+  nextActions: string[];
+};
+```
+
+## Build for uncertainty
+
+NLP and computer vision both produce probabilistic outputs. A production system needs thresholds, review states, logging, and graceful degradation. This is especially important for products using TTS, voice processing, YOLO, CNNs, or TensorFlow models.
+
+## Connect models to workflows
+
+The real value appears when AI becomes part of a larger system: onboarding, search, recommendations, communication flows, support automation, or marketplace operations. That is where AI software development becomes product engineering.

@@ -1,0 +1,20 @@
+---
+title: "Computer Vision in Real-World Products"
+description: "How TensorFlow, OpenCV, YOLO, CNNs, and API architecture can support product-grade computer vision features."
+date: "2026-04-12"
+tags: ["Computer Vision", "TensorFlow", "YOLO", "Machine Learning"]
+---
+
+Computer vision is strongest when it solves a visible user problem. Image analysis, detection, and classification are only the technical layer. The product has to explain results, handle edge cases, and help the user take action.
+
+## Build around image quality
+
+The system should expect imperfect images. Lighting, angle, compression, and framing can all affect model output. A good product guides the user before the model runs and communicates uncertainty after analysis.
+
+## Separate model serving from product logic
+
+Flask APIs, ASP.NET Core services, and React frontends can work together cleanly when the model boundary is stable. The model service can handle inference while the application backend handles users, history, permissions, and recommendations.
+
+## Make results useful
+
+A computer vision feature should produce more than a label. It should provide confidence, context, and a clear next step. In a product like an AI facial analysis platform, recommendations matter as much as detection.

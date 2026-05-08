@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 255 255 255;
+  --muted: 86 94 111;
+  --line: 219 224 232;
+  color-scheme: light;
+}
+
+.dark {
+  --surface: 12 15 22;
+  --muted: 164 173 190;
+  --line: 42 49 63;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 42%, #f8fafc 100%);
+  color: #0b0d12;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.dark body {
+  background: linear-gradient(180deg, #080a0f 0%, #0d1119 50%, #080a0f 100%);
+  color: #f7f8fb;
+}
+
+::selection {
+  background: rgba(22, 136, 211, 0.22);
+}
+
+.noise {
+  display: none;
+}
+
+.prose pre {
+  border: 1px solid rgb(var(--line));
+  background: rgba(8, 10, 15, 0.96);
+}
+
+.prose code {
+  font-size: 0.9em;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full border border-line bg-surface/70 px-3 py-1 text-xs font-medium text-muted backdrop-blur;
+  }
+
+  .heading-xl {
+    @apply font-display text-4xl font-semibold tracking-normal text-ink dark:text-cloud sm:text-5xl lg:text-6xl;
+  }
+
+  .heading-lg {
+    @apply font-display text-2xl font-semibold tracking-normal text-ink dark:text-cloud sm:text-3xl;
+  }
+
+  .body-lg {
+    @apply text-base leading-8 text-muted sm:text-lg;
+  }
+
+  .panel {
+    @apply border border-line bg-surface/90 shadow-sm backdrop-blur-xl;
+  }
+}
