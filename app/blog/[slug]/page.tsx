@@ -21,7 +21,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     description: post.description,
     path: `/blog/${post.slug}`,
     keywords: post.tags,
-    locale: "tr"
+    locale: "tr",
+    type: "article",
+    publishedTime: post.date,
+    // TR and EN posts use different slugs, so there is no 1:1 translation to point hreflang at.
+    languages: null
   });
 }
 

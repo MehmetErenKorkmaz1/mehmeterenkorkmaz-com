@@ -6,6 +6,7 @@ import rehypeSlug from "rehype-slug";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ReadingProgress } from "@/components/ui/reading-progress";
 import { siteConfig } from "@/lib/constants";
+import { blogPostingSchema } from "@/lib/seo";
 import { getBlogPost, getBlogSlugs } from "@/lib/mdx";
 import type { Locale } from "@/lib/i18n";
 import { pathForLocale } from "@/lib/i18n";
@@ -18,18 +19,14 @@ export function BlogPostPage({ locale, slug }: { locale: Locale; slug: string })
     <>
       <ReadingProgress />
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          headline: post.title,
+        data={blogPostingSchema({
+          title: post.title,
           description: post.description,
-          datePublished: post.date,
-          dateModified: post.date,
-          inLanguage: locale,
-          author: { "@type": "Person", name: siteConfig.name, url: siteConfig.url },
-          publisher: { "@type": "Person", name: siteConfig.name },
-          mainEntityOfPage: `${siteConfig.url}${pathForLocale(`/blog/${post.slug}`, locale)}`
-        }}
+          date: post.date,
+          url: `${siteConfig.url}${pathForLocale(`/blog/${post.slug}`, locale)}`,
+          locale,
+          tags: post.tags
+        })}
       />
       <article className="container-page py-12 sm:py-16">
         <header className="mx-auto max-w-4xl">

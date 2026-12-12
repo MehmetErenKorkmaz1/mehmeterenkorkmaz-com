@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 import { education, experience, languages, profile } from "@/content/profile";
 import type { Locale } from "@/lib/i18n";
+import { adsenza } from "@/lib/constants";
 
 export function AboutPage({ locale }: { locale: Locale }) {
   const t = profile[locale];
@@ -131,6 +132,26 @@ export function AboutPage({ locale }: { locale: Locale }) {
               {intro.second}
             </p>
 
+            <p className="text-base leading-8 text-muted">
+              {locale === "tr" ? (
+                <>
+                  Aynı zamanda yazılım, e-ticaret, AI otomasyon ve performans pazarlaması alanlarında hizmet veren{" "}
+                  <a href={adsenza.url} target="_blank" rel="noopener" className="font-semibold text-brand-600 underline underline-offset-4 dark:text-brand-100">
+                    Adsenza Agency
+                  </a>
+                  {"'nin kurucusuyum (Founder of Adsenza Agency)."}
+                </>
+              ) : (
+                <>
+                  {"I'm also the Founder of "}
+                  <a href={adsenza.url} target="_blank" rel="noopener" className="font-semibold text-brand-600 underline underline-offset-4 dark:text-brand-100">
+                    Adsenza Agency
+                  </a>
+                  , a digital growth agency working across software, e-commerce, AI automation, and performance marketing.
+                </>
+              )}
+            </p>
+
             <div className="flex flex-wrap gap-2 pt-2">
               {focusAreas.map((area) => (
                 <span
@@ -151,8 +172,8 @@ export function AboutPage({ locale }: { locale: Locale }) {
 
               <h2 className="mt-4 text-2xl font-semibold leading-tight text-ink dark:text-cloud">
                 {locale === "tr"
-                  ? "Software Engineer · Growth Leader · CMO Mindset"
-                  : "Software Engineer · Growth Leader · CMO Mindset"}
+                  ? "Founder of Adsenza Agency · Software Engineer · Growth Leader"
+                  : "Founder of Adsenza Agency · Software Engineer · Growth Leader"}
               </h2>
 
               <p className="mt-5 text-sm leading-7 text-muted">

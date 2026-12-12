@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Mail, Network } from "lucide-react";
 import { getLocaleFromPath, pathForLocale } from "@/lib/i18n";
 import { navItems } from "@/content/profile";
+import { adsenza } from "@/lib/constants";
 
 export function Footer() {
   const pathname = usePathname();
@@ -23,7 +24,11 @@ export function Footer() {
               Mehmet Eren Korkmaz
             </p>
             <p className="mt-2 text-sm text-white/45">
-              AI · Software Engineering · Product Growth
+              Founder of{" "}
+              <a href={adsenza.url} target="_blank" rel="noopener" className="text-white/75 underline underline-offset-4 transition hover:text-white">
+                Adsenza Agency
+              </a>{" "}
+              · AI · Software Engineering · Product Growth
             </p>
           </div>
 
@@ -51,6 +56,7 @@ export function Footer() {
             <Link
               href={linkedin}
               target="_blank"
+              rel="noopener noreferrer"
               aria-label="LinkedIn"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/70 transition hover:border-white/30 hover:bg-white hover:text-black"
             >
