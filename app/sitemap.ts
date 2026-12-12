@@ -2,6 +2,13 @@ import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/lib/mdx";
 import { siteConfig } from "@/lib/constants";
 
+const languagesFor = (path: string) => ({
+  languages: {
+    tr: `${siteConfig.url}${path}`,
+    en: `${siteConfig.url}${path === "" ? "/en" : `/en${path}`}`
+  }
+});
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseRoutes = ["", "/about", "/services", "/projects", "/blog", "/contact"];
   const frequency = (path: string): "weekly" | "monthly" => (path === "" ? "weekly" : "monthly");
@@ -10,13 +17,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteConfig.url}${path}`,
       lastModified: new Date(),
       changeFrequency: frequency(path),
-      priority: path === "" ? 1 : 0.8
+      priority: path === "" ? 1 : 0.8,
+      alternates: languagesFor(path)
     })),
     ...baseRoutes.map((path) => ({
       url: `${siteConfig.url}${path === "" ? "/en" : `/en${path}`}`,
       lastModified: new Date(),
       changeFrequency: frequency(path),
-      priority: path === "" ? 0.9 : 0.7
+      priority: path === "" ? 0.9 : 0.7,
+      alternates: languagesFor(path)
     }))
   ] satisfies MetadataRoute.Sitemap;
 

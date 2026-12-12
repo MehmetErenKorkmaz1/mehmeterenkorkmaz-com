@@ -3,11 +3,10 @@ import { HomePage } from "@/components/pages/home-page";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
-  title: "Software Engineer and AI Engineer",
   path: "/en",
   locale: "en",
   description:
-    "Mehmet Eren Korkmaz is a software engineer working across full-stack software, AI systems, Flutter mobile apps, marketplace products, and product growth."
+    "Mehmet Eren Korkmaz is the Founder of Adsenza Agency, a software engineer and AI engineer working across full-stack software, AI systems, digital marketing, and product growth."
 });
 
 export default function Page() {

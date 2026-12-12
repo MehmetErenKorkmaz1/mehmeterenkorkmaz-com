@@ -9,6 +9,7 @@ import { services } from "@/content/services";
 import { getAllBlogPosts } from "@/lib/mdx";
 import type { Locale } from "@/lib/i18n";
 import { pathForLocale } from "@/lib/i18n";
+import { adsenza } from "@/lib/constants";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = profile[locale];
@@ -98,7 +99,21 @@ export function HomePage({ locale }: { locale: Locale }) {
               Mehmet Eren Korkmaz
             </h1>
 
-            <p className="mt-8 max-w-4xl text-xl leading-9 text-muted sm:text-2xl sm:leading-10">
+            <p className="mt-6 text-lg font-semibold tracking-[-0.01em] text-ink dark:text-cloud sm:text-xl">
+              Founder of{" "}
+              <a
+                href={adsenza.url}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-1 text-brand-600 underline decoration-brand-600/30 underline-offset-4 transition hover:decoration-brand-600 dark:text-brand-100"
+              >
+                Adsenza Agency
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+                <span className="sr-only">{locale === "tr" ? "(yeni sekmede açılır)" : "(opens in a new tab)"}</span>
+              </a>
+            </p>
+
+            <p className="mt-6 max-w-4xl text-xl leading-9 text-muted sm:text-2xl sm:leading-10">
               {heroText}
             </p>
 

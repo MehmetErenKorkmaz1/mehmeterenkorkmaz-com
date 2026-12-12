@@ -3,7 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd } from "@/components/seo/json-ld";
-import { createMetadata, personSchema, websiteSchema } from "@/lib/seo";
+import { createMetadata, siteGraph } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata();
 
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="tr" suppressHydrationWarning>
       <body className="font-sans antialiased">
-        <JsonLd data={[personSchema(), websiteSchema()]} />
+        <JsonLd data={siteGraph()} />
         <Header />
         <main className="relative z-10">{children}</main>
         <Footer />
